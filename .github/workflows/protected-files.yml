@@ -1,0 +1,28 @@
+name: Protected files
+
+# Runs from the default branch, so a pull request cannot change this check. It never runs code from the pull request.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  protected-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'guards-approved') }}
+        run: |
+          gh api "repos/$REPO/contents/guards/protected.txt" -H "Accept: application/vnd.github.raw" > protected.txt
+          gh api --paginate "repos/$REPO/pulls/$NUMBER/files" --jq '.[] | .filename, .previous_filename // empty' > changed.txt
+          if ! grep -E -f protected.txt changed.txt; then echo "No protected file changed."; exit 0; fi
+          if [ "$APPROVED" = true ]; then echo "The owner approved these changes with the guards-approved label."; exit 0; fi
+          echo "::error::This pull request changes the rules listed above. Undo that and fix the code instead. If the rule itself is wrong, explain why and wait for the owner to add the guards-approved label."
+          exit 1

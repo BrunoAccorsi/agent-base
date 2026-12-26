@@ -1,0 +1,17 @@
+# Quick checks before each commit. CI runs all of them again, so skipping this only delays the answer.
+pre-commit:
+  parallel: true
+  commands:
+    biome:
+      run: pnpm exec biome check --staged --no-errors-on-unmatched
+    suppressions:
+      run: node guards/suppressions.mjs
+    duplicates:
+      run: pnpm guard:duplicates
+    secrets:
+      run: git diff --cached --no-color -U0 | pnpm exec betterleaks stdin -c .betterleaks.toml --no-banner --redact
+
+pre-push:
+  commands:
+    verify:
+      run: pnpm verify

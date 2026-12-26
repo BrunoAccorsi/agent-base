@@ -1,0 +1,5 @@
+{
+  "packages": {
+    "lefthook": "Its install script is blocked in pnpm-workspace.yaml. Our own prepare script sets up the hooks."
+  }
+}

@@ -1,0 +1,13 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+  JsFunctionDeclaration(id=$name),
+  JsVariableDeclarator(id=$name, initializer=JsInitializerClause(expression=or {
+    JsArrowFunctionExpression(),
+    JsFunctionExpression()
+  }))
+} where {
+  $name <: r"^(?:debounce|throttle|groupBy|chunk|uniq|uniqBy|sortBy|deepClone|cloneDeep|deepEqual|isEqual|sleep|uuid|generateId|addDays|addMonths|formatDate|parseDate|diffDays|slugify|retry|memoize|classNames|cx|parseCsv|parseXlsx)$",
+  register_diagnostic(span=$name, severity="error", message="This already exists in the platform (structuredClone, Object.groupBy, crypto.randomUUID, Intl) or in a mature library. Use that. To add a library, say what it is for in docs/dependencies.json.")
+}

@@ -1,0 +1,8 @@
+^guards/
+^\.github/
+^(biome|knip|tsconfig|stryker\.config|\.jscpd)\.json$
+^\.betterleaks\.toml$
+^(lefthook|pnpm-workspace)\.yaml$
+^lefthook\.yml$
+^vitest\.config\.ts$
+^(AGENTS|CLAUDE|REVIEW)\.md$

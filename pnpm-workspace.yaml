@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: true
+  lefthook: false
+# Supply chain: wait before using a new release, and never run install scripts nobody approved.
+minimumReleaseAge: 10080
+blockExoticSubdeps: true
+strictDepBuilds: true
+trustPolicy: no-downgrade

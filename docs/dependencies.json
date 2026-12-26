@@ -1,0 +1,12 @@
+{
+  "@biomejs/biome": "Formats and lints everything, and runs our own rules in guards/biome.",
+  "@stryker-mutator/core": "Breaks the code on purpose to check that the tests notice.",
+  "@stryker-mutator/vitest-runner": "Lets Stryker run our Vitest tests.",
+  "@types/node": "Types for Node, which ships without them.",
+  "betterleaks": "Stops keys and tokens from being committed.",
+  "jscpd": "Finds copied code, even when the names were changed.",
+  "knip": "Finds files, exports and dependencies nobody uses.",
+  "lefthook": "Runs the quick checks before each commit.",
+  "typescript": "The language, and its type checker.",
+  "vitest": "Runs the unit tests."
+}

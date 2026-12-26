@@ -1,0 +1,19 @@
+{
+  "minTokens": 50,
+  "minLines": 1,
+  "minNodes": 10,
+  "similarity": 0.8,
+  "exitCode": 1,
+  "reporters": ["console"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.stryker-tmp/**",
+    "**/reports/**",
+    "**/*.md",
+    "**/*.svg",
+    "**/guards/**",
+    ".github/**",
+    "pnpm-lock.yaml"
+  ]
+}

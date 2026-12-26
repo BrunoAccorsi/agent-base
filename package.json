@@ -1,0 +1,38 @@
+{
+  "name": "agent-base",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "format": "biome check --write .",
+    "lint": "biome check .",
+    "check-types": "tsc --noEmit --pretty false",
+    "test": "vitest run",
+    "mutation": "stryker run",
+    "guard:duplicates": "jscpd .",
+    "guard:unused": "knip",
+    "guard:suppressions": "node guards/suppressions.mjs",
+    "guard:dependencies": "node guards/dependencies.mjs",
+    "guard:secrets": "betterleaks git . -c .betterleaks.toml --no-banner --redact",
+    "guard:self-test": "node --test guards/tests/*.test.mjs",
+    "guards": "pnpm run '/^guard:/'",
+    "verify": "pnpm lint && pnpm guards && pnpm check-types && pnpm test && pnpm mutation && pnpm audit --prod",
+    "prepare": "lefthook install || true"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/vitest-runner": "10.2.0",
+    "@types/node": "^26.6.12",
+    "betterleaks": "2.0.3",
+    "jscpd": "5.4.4",
+    "knip": "6.56.2",
+    "lefthook": "2.3.3",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
